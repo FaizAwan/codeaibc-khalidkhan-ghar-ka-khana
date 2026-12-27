@@ -1,0 +1,139 @@
+<!doctype html><html lang="ur"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ghar Ka Khana — Rozana Tiffin Service (Sample)</title>
+<meta name="description" content="Home kitchen sample website — haftawar menu, monthly plan calculator, WhatsApp order.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:'Comic Sans MS','Segoe UI',sans-serif;background:#fff9ec;color:#3d2b12;overflow-x:hidden}
+.wrap{max-width:1120px;margin:auto;padding:0 18px}a{color:inherit}
+.top{position:sticky;top:0;z-index:20;background:#5c7a2e;color:#fff}.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:12px 18px;gap:10px}
+.logo{font-weight:900;font-size:21px}.logo span{color:#ffe08a}
+.btn{display:inline-block;background:#e07a2f;color:#fff;padding:14px 26px;border-radius:999px;font-weight:900;text-decoration:none;border:0;cursor:pointer;min-height:48px;transition:.25s;box-shadow:0 12px 26px #e07a2f44}
+.btn:hover{transform:translateY(-3px) rotate(-1deg)}.btn.green{background:#5c7a2e}
+.hero{position:relative;padding:72px 0 88px;overflow:hidden;background:radial-gradient(620px 340px at 88% 8%,#ffe3ae,transparent),linear-gradient(180deg,#fdf3d8,#fff9ec)}
+h1{font-size:clamp(40px,7.5vw,76px);line-height:1.06;margin:12px 0;max-width:760px}h1 span{color:#5c7a2e}h1 em{color:#e07a2f;font-style:normal}
+.hero p{line-height:1.75;font-size:17px;max-width:590px;color:#6b532f}
+.sample{background:#5c7a2e;color:#fff;font-size:11px;font-weight:900;padding:3px 9px;border-radius:99px;vertical-align:middle}
+.noteCard{position:absolute;right:5%;top:64px;width:290px;background:#fffdf4;border:2px solid #e8d9ae;border-radius:6px;padding:24px 22px;transform:rotate(4deg);
+box-shadow:0 26px 50px #8a6a2a33;background-image:repeating-linear-gradient(180deg,transparent 0 27px,#f0e2bc 27px 28px);animation:bob 5.5s ease-in-out infinite alternate}
+@keyframes bob{from{transform:rotate(3deg) translateY(0)}to{transform:rotate(5deg) translateY(-14px)}}
+.noteCard b{color:#c25e10;font-size:19px}.noteCard div{line-height:28px;font-size:15px}
+.veg{position:absolute;font-size:38px;animation:float 5s ease-in-out infinite alternate}
+@keyframes float{from{transform:translateY(0) rotate(-6deg)}to{transform:translateY(-18px) rotate(6deg)}}
+.marq{background:#5c7a2e;color:#fff3d6;overflow:hidden;white-space:nowrap;padding:11px 0;font-weight:900}
+.marq div{display:inline-block;animation:mq 22s linear infinite}@keyframes mq{to{transform:translateX(-50%)}}
+section{padding:62px 0}h2{font-size:clamp(28px,4.5vw,44px);margin:0 0 8px}h2 span{color:#e07a2f}.sub{line-height:1.7;color:#6b532f;max-width:700px}
+.days{display:flex;flex-wrap:wrap;gap:9px;margin:24px 0 18px}
+.day{padding:13px 19px;border:2px solid #d9c98f;border-radius:999px;background:#fff;font-weight:900;cursor:pointer;min-height:50px;font-size:15px;transition:.2s}
+.day.on{background:#5c7a2e;color:#fff;border-color:#5c7a2e;transform:translateY(-3px)}
+.menuCard{background:#fffdf4;border:2px solid #e8d9ae;border-radius:22px;padding:30px;box-shadow:8px 8px 0 #f0e2bc;display:grid;grid-template-columns:1fr 1fr 1fr;gap:22px}
+.meal{text-align:center;padding:10px}.meal .ic{font-size:52px;animation:float 4s ease-in-out infinite alternate;display:inline-block}
+.meal h3{color:#c25e10;margin:8px 0 4px}.meal p{line-height:1.65;color:#6b532f;margin:0}
+.panel{background:#fff;border:2px solid #e8d9ae;border-radius:26px;padding:30px;box-shadow:10px 10px 0 #ffe3ae;display:grid;grid-template-columns:1.15fr .85fr;gap:28px}
+label{font-weight:900;display:block;margin:16px 0 7px}
+input,select,textarea{width:100%;padding:14px;border:2px solid #e8d9ae;border-radius:12px;font-size:16px;min-height:48px;background:#fffdf4}
+input[type=range]{accent-color:#5c7a2e;padding:0}.big{font-size:32px;color:#5c7a2e}
+.slip{background:#3d2b12;color:#ffefc9;border-radius:18px;padding:22px;line-height:1.9;height:fit-content;position:sticky;top:84px}
+.slip b{color:#ffe08a}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}
+.card{background:#fff;border:2px solid #e8d9ae;border-radius:22px;padding:26px;cursor:pointer;transition:.3s;transform-style:preserve-3d}
+.card:hover{transform:translateY(-6px) rotate(-.6deg);box-shadow:0 22px 42px #8a6a2a2a}.card .ic{font-size:40px}
+.card p{color:#6b532f;line-height:1.65;font-size:14px}.price{font-size:25px;color:#5c7a2e;font-weight:900}
+.reveal{opacity:0;transform:translateY(30px);transition:.8s}.reveal.in{opacity:1;transform:none}
+footer{background:#5c7a2e;color:#f2ecd4;text-align:center;padding:36px 18px;line-height:1.8}
+.wa{position:fixed;right:16px;bottom:16px;z-index:30;background:#25d366;color:#06351a;font-weight:900;padding:15px 20px;border-radius:999px;text-decoration:none;box-shadow:0 14px 30px #0006}
+@media(max-width:980px){.noteCard{display:none}}
+@media(max-width:860px){.panel,.grid,.menuCard{grid-template-columns:1fr}.slip{position:static}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style></head><body>
+<header class="top"><div class="wrap"><div class="logo">🏠 GHAR KA <span>KHANA</span></div><a class="btn" href="#plan">Plan Banayein</a></div></header>
+<div class="hero">
+<div class="veg" style="left:4%;bottom:52px">🥕</div><div class="veg" style="left:12%;top:56px;animation-delay:1.1s">🍅</div>
+<div class="noteCard"><b>📝 Aaj ka menu (Sample)</b><div>🌅 Nashta: Aloo paratha + chai</div><div>☀️ Dopahar: Daal chawal + salad</div><div>🌙 Raat: Chicken karahi + roti</div><div>🍮 Meetha: Kheer</div></div>
+<div class="wrap"><span class="sample">SAMPLE WEBSITE</span>
+<h1>Maa ke haath jaisa<br><span>khana</span>, roz <em>ghar</em> tak</h1>
+<p>Students, office walon aur buzurgon ke liye saaf suthra ghar ka khana — tiffin mein, waqt par. Haftawar menu dekhein aur apna monthly plan khud banayein.</p>
+<a class="btn green" href="#menu">Haftawar Menu Dekhein</a> <a class="btn" href="#plan">Monthly Plan Calculator</a>
+</div></div>
+<div class="marq"><div>🏠 GHAR JAISA ZAIQA • 🍱 TIFFIN DELIVERY • 🥗 TAZA SABZI ROZ • 🚫 NO FROZEN KHANA • 🏠 GHAR JAISA ZAIQA • 🍱 TIFFIN DELIVERY • 🥗 TAZA SABZI ROZ • 🚫 NO FROZEN KHANA •&nbsp;</div></div>
+<section id="menu"><div class="wrap reveal"><h2>Haftawar <span>menu</span></h2>
+<p class="sub">Din dabayein, us din ka nashta, dopahar aur raat ka khana samne aa jayega. Menu Sample hai, client apna lagayega.</p>
+<div class="days" id="days"></div>
+<div class="menuCard" id="menuCard"></div></div></section>
+<section id="plan" style="background:#fdf3d8"><div class="wrap reveal"><h2>Monthly plan <span>calculator</span></h2>
+<p class="sub">Kitne afraad, kitne waqt ka khana, haftay mein kitne din — monthly qeemat live niklegi.</p>
+<div class="panel"><div>
+<label>Kitne afraad ke liye? <span class="big" id="pOut">1</span></label>
+<input type="range" id="persons" min="1" max="10" step="1" value="1">
+<label>Roz kitne waqt ka khana?</label>
+<select id="meals"><option value="1">Sirf dopahar (1 waqt)</option><option value="2" selected>Dopahar + raat (2 waqt)</option><option value="3">Nashta + dopahar + raat (3 waqt)</option></select>
+<label>Haftay mein kitne din?</label>
+<select id="daysPerWeek"><option value="5">5 din (Peer–Jumma)</option><option value="6" selected>6 din</option><option value="7">7 din (poora hafta)</option></select>
+<label>Delivery</label>
+<select id="delivery"><option value="1500">Ghar/office delivery (+ Rs 1,500/mahina Sample)</option><option value="0">Khud le jaunga/le jaungi (muft)</option></select>
+<p style="line-height:1.7;color:#6b532f">Per-meal rate <b id="perMeal"></b> (Sample). Zyada afraad par discount khud lag jayega.</p>
+</div><div class="slip" id="planSlip"></div></div></div></section>
+<section><div class="wrap reveal"><h2>Kis ke liye <span>behtreen hai?</span></h2>
+<div class="grid" id="whoGrid"></div></div></section>
+<section id="book" style="background:#fdf3d8"><div class="wrap reveal"><h2>Order / <span>booking</span></h2>
+<p class="sub">Submit par plan ki tafseel WhatsApp par jayegi. Payment JazzCash / Easypaisa / Cash, mahina shuru mein ya haftawar.</p>
+<div class="panel"><form id="form">
+<label>Aapka naam</label><input id="name" required placeholder="Masalan: Hamza Sheikh">
+<label>Mobile / WhatsApp number</label><input id="phone" required inputmode="tel" placeholder="03XX-XXXXXXX">
+<label>Delivery ka pata / ilaqa</label><input id="address" placeholder="Hostel / office / ghar ka ilaqa">
+<label>Shuru karne ki date</label><input id="date" type="date" required>
+<label>Note</label><textarea id="note" rows="3" placeholder="Kam mirch, sugar-free, veg sirf..."></textarea>
+<br><button class="btn" type="submit" style="width:100%">WhatsApp Par Order Bhejein 🏠</button>
+</form><div class="slip" id="bookSlip"></div></div></div></section>
+<footer>Ghar Ka Khana <span class="sample">SAMPLE</span><br>Pakistan • WhatsApp: 0305 8545286 • JazzCash / Easypaisa / Cash<br>Qeematein aur menu Sample hain — asal maloomat client dega.</footer>
+<a class="wa" href="https://wa.me/923058545286?text=Assalamualaikum!%20Ghar%20ka%20khana%20tiffin%20ki%20maloomat%20chahiye." target="_blank" rel="noopener">WhatsApp Karein</a>
+<script>
+/* ===== CLIENT SETTINGS / CONFIG — sirf yahan se badlein ===== */
+const CONFIG={
+ business:"Ghar Ka Khana",
+ whatsapp:"923058545286",
+ perMealRate:320,
+ week:[
+  {day:"Peer (Mon)",nashta:"Aloo paratha + chai",dopahar:"Daal chawal + salad + achar",raat:"Chicken karahi + roti"},
+  {day:"Mangal (Tue)",nashta:"Anda bread + chai",dopahar:"Chicken biryani + raita",raat:"Mix sabzi + daal + roti"},
+  {day:"Budh (Wed)",nashta:"Halwa poori (haftay mein ek din)",dopahar:"Channay chawal",raat:"Beef qeema matar + roti"},
+  {day:"Jumerat (Thu)",nashta:"Paratha + omelette",dopahar:"Chicken pulao + salad",raat:"Daal mash fry + roti"},
+  {day:"Jumma (Fri)",nashta:"Nashta special: nihari (Sample)",dopahar:"Chicken biryani + zarda",raat:"Aloo gosht + roti"},
+  {day:"Hafta (Sat)",nashta:"Aloo paratha + lassi",dopahar:"Karhi pakora + chawal",raat:"Chicken handi + naan"},
+  {day:"Itwaar (Sun)",nashta:"Halwa poori + chai",dopahar:"Mutton pulao (Sample special)",raat:"Halka khana: khichdi + raita"}
+ ],
+ who:[
+  {icon:"🎓",name:"Students / Hostel",desc:"Hostel mein rehne walon ke liye sasta aur sehatmand tiffin.",persons:1,meals:2},
+  {icon:"💼",name:"Office Walay",desc:"Dopahar ka khana office tak, garam aur waqt par.",persons:1,meals:1},
+  {icon:"👨‍👩‍👧",name:"Poora Khandan",desc:"Ammi ki tabiyat kharab ho ya mehman ayein — poora khana tayyar.",persons:5,meals:2}
+ ]};
+/* ===== CONFIG KHATAM ===== */
+const $=id=>document.getElementById(id),fmt=n=>"Rs "+Math.round(n).toLocaleString("en-PK");
+let dayIdx=(new Date().getDay()+6)%7;
+$("days").innerHTML=CONFIG.week.map((w,i)=>`<button type="button" class="day" data-i="${i}">${w.day}</button>`).join("");
+$("whoGrid").innerHTML=CONFIG.who.map((w,i)=>`<article class="card" data-i="${i}"><div class="ic">${w.icon}</div><h3>${w.name}</h3><p>${w.desc}</p><p style="color:#e07a2f"><b>Click karke plan set karein →</b></p></article>`).join("");
+function renderMenu(){const w=CONFIG.week[dayIdx];
+ document.querySelectorAll(".day").forEach((d,i)=>d.classList.toggle("on",i===dayIdx));
+ $("menuCard").innerHTML=`
+  <div class="meal"><span class="ic">🌅</span><h3>Nashta</h3><p>${w.nashta}</p></div>
+  <div class="meal"><span class="ic" style="animation-delay:.6s">☀️</span><h3>Dopahar</h3><p>${w.dopahar}</p></div>
+  <div class="meal"><span class="ic" style="animation-delay:1.2s">🌙</span><h3>Raat</h3><p>${w.raat}</p></div>`;}
+document.querySelectorAll(".day").forEach(d=>d.onclick=()=>{dayIdx=+d.dataset.i;renderMenu();});
+function calc(){const p=+$("persons").value,m=+$("meals").value,d=+$("daysPerWeek").value;
+ $("pOut").textContent=p;$("perMeal").textContent=fmt(CONFIG.perMealRate);
+ const mealsMonth=p*m*d*4.33;
+ const discount=p>=5?.85:p>=3?.92:1;
+ const total=mealsMonth*CONFIG.perMealRate*discount+ +$("delivery").value;
+ const lines=`Afraad: <b>${p}</b> • Roz ${m} waqt • Haftay mein ${d} din<br>Mahinay mein andazan meals: ${Math.round(mealsMonth)}${discount<1?`<br>Khandan discount: ${Math.round((1-discount)*100)}% shamil`:""}<br>Delivery: ${+$("delivery").value?fmt(+$("delivery").value):"Khud le jayenge"}`;
+ $("planSlip").innerHTML=`<b>🍱 MONTHLY PLAN (Sample)</b><br>${lines}<br>—————————<br>Mahina total: <b>${fmt(total)}</b><br><small>Roz ka kharcha per banda: ${fmt(total/30/p)}</small>`;
+ $("bookSlip").innerHTML=`<b>🏠 ORDER SLIP (Sample)</b><br>Naam: ${$("name").value||"—"}<br>Mobile: ${$("phone").value||"—"}<br>Pata: ${$("address").value||"—"}<br>Shuru date: ${$("date").value||"—"}<br>${lines}<br>Mahina total: <b>${fmt(total)}</b>`;
+ return{p,m,d,total};}
+["persons","meals","daysPerWeek","delivery","name","phone","address","date","note"].forEach(id=>$(id).addEventListener("input",calc));
+document.querySelectorAll(".card").forEach(c=>c.onclick=()=>{const w=CONFIG.who[+c.dataset.i];
+ $("persons").value=w.persons;$("meals").value=w.meals;calc();
+ document.getElementById("plan").scrollIntoView({behavior:"smooth"});});
+$("form").onsubmit=e=>{e.preventDefault();const t=calc();
+ const msg=`Assalamualaikum! ${CONFIG.business} order:%0ANaam: ${encodeURIComponent($("name").value)}%0AMobile: ${encodeURIComponent($("phone").value)}%0APata: ${encodeURIComponent($("address").value||"-")}%0AShuru date: ${$("date").value}%0APlan: ${t.p} afraad, roz ${t.m} waqt, haftay mein ${t.d} din%0AMahina total (Sample): ${fmt(t.total)}%0ANote: ${encodeURIComponent($("note").value||"-")}`;
+ window.open(`https://wa.me/${CONFIG.whatsapp}?text=${msg}`,"_blank");};
+const io=new IntersectionObserver(es=>es.forEach(x=>x.isIntersecting&&x.target.classList.add("in")),{threshold:.12});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+renderMenu();calc();
+</script></body></html>
